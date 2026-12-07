@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CV / Resume of Muhammad Sikandar Hussain - AI/ML & Full-Stack Engineer, BS Artificial Intelligence at NUST-SEECS.">
+  <title>CV / Resume - Muhammad Sikandar Hussain</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar" class="scrolled no-print">
+    <div class="container">
+      <a href="index.html" class="logo">Sikandar<span>.</span></a>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="resume.html" class="nav-cv-btn active"><i class="fas fa-file-alt"></i> CV</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- RESUME CONTROLS -->
+  <section class="resume-top no-print">
+    <div class="container resume-top-inner">
+      <div>
+        <span class="section-label">Curriculum Vitae</span>
+        <h1 class="section-heading" style="margin-bottom:.25rem;">Muhammad Sikandar <em>Hussain</em></h1>
+        <p class="section-sub">AI/ML &amp; Full-Stack Engineer · Open to Internships &amp; Junior Engineering Roles</p>
+      </div>
+      <div class="resume-top-actions">
+        <button type="button" class="btn btn-fill" onclick="window.print()">
+          <i class="fas fa-print"></i> Save as PDF / Print CV
+        </button>
+        <a href="https://github.com/SikandarHussain6858" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINTABLE RESUME SHEET -->
+  <main class="resume-wrap">
+    <div class="container">
+      <article class="resume-sheet">
+
+        <header class="cv-header">
+          <div>
+            <h2>Muhammad Sikandar Hussain</h2>
+            <p class="cv-role">AI / ML &amp; Full-Stack Engineer · BS Artificial Intelligence (NUST-SEECS)</p>
+          </div>
+          <div class="cv-contact">
+            <span><i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan</span>
+            <a href="mailto:sikandarhussain6858358@gmail.com"><i class="fas fa-envelope"></i> sikandarhussain6858358@gmail.com</a>
+            <span><i class="fas fa-phone"></i> +92 310 6858358</span>
+            <a href="https://github.com/SikandarHussain6858" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/SikandarHussain6858</a>
+            <a href="https://www.linkedin.com/in/muhammad-sikandar-hussain-0840632b0" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> linkedin.com/in/muhammad-sikandar-hussain-0840632b0</a>
+          </div>
+        </header>
+
+        <section class="cv-section">
+          <h3>Education</h3>
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <strong>National University of Sciences &amp; Technology (NUST-SEECS)</strong>
+              <span>Islamabad · Expected 2028</span>
+            </div>
+            <p class="cv-sub">BS Artificial Intelligence</p>
+            <p class="cv-detail">Relevant Coursework: Artificial Neural Networks &amp; Deep Learning, Machine Learning, Reinforcement Learning, Big Data Analytics, Knowledge Representation &amp; Reasoning, Data Structures &amp; Algorithms, OOP, Database Systems.</p>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h3>Research &amp; Engineering Experience</h3>
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <strong>AI Security Research Intern — CNIT / PNTLab Pisa · TECIP · Scuola Superiore Sant'Anna</strong>
+              <span>2026</span>
+            </div>
+            <p class="cv-sub">ONNX-Based Semantic Security Engine for Edge Inference</p>
+            <ul>
+              <li>Researched exporting threat-classification models to ONNX Runtime and designed a lightweight semantic security engine targeting edge inference with minimal latency and memory footprint.</li>
+              <li>Executed literature review, proof-of-concept architecture, prototype implementation, and benchmark evaluation, presenting findings in a technical report to the research group.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h3>Selected Engineering Projects</h3>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <strong>TrustSkin AI — Reliable Skin Lesion Recognition</strong>
+              <span>PyTorch · ResNet-18 · Deep Ensembles · Streamlit</span>
+            </div>
+            <ul>
+              <li>Built an uncertainty-aware 7-class dermoscopy classifier on 11,720 MedIMeta images (58.3:1 imbalance) using a single-factor ablation ladder, MC Dropout (T=25), and 3-Seed Deep Ensembles with Temperature Scaling.</li>
+              <li>Improved Balanced Accuracy by +44.9 pts (30.85% to 75.70%, 0.0204 ECE) on 1,512 held-out test images and achieved 93.6% malignant safe handling via selective referral (McNemar p = 7.4e-71) (<a href="https://trustskinai.streamlit.app/" target="_blank" rel="noopener noreferrer">trustskinai.streamlit.app</a>).</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <strong>Automated Bug Report Triage System</strong>
+              <span>CodeBERT · ONNX Runtime · FastAPI · React</span>
+            </div>
+            <ul>
+              <li>Trained a multi-task CodeBERT model across 163,695 Chromium bug reports to simultaneously predict component, priority, and resolution time from noisy stack traces and unstructured text.</li>
+              <li>Exported the model to ONNX Runtime for FastAPI serving and built a live React + Tailwind explainability dashboard (<a href="https://bug-triage-frontend.vercel.app" target="_blank" rel="noopener noreferrer">bug-triage-frontend.vercel.app</a>).</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <strong>Multi-Agent SaaS Dashboard</strong>
+              <span>Python · FastAPI · Alembic · React · Docker</span>
+            </div>
+            <ul>
+              <li>Engineered a modular multi-agent orchestrator coordinating specialized Research, Writer, and Reviewer agents with persistent run tracking (SQLite + Alembic migrations) and Dockerized deployment.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <strong>Northbound by HBR — Expedition Booking &amp; Ops Platform</strong>
+              <span>TypeScript · React 18 · Three.js · Express 5</span>
+            </div>
+            <ul>
+              <li>Building a full-stack tour booking platform and internal operations portal with OpenAPI contracts, architecture/security specifications, and 5 versioned automated API test suites.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <strong>NUST Local Chatbot — Offline Admissions RAG</strong>
+              <span>Ollama (Llama 3.2) · ChromaDB · Streamlit</span>
+            </div>
+            <ul>
+              <li>Built a 100% offline RAG assistant running on CPU-only 8GB RAM laptops over 64 verified NUST FAQ entries with conversational memory and source citations.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h3>Technical Skills</h3>
+          <div class="cv-skills-grid">
+            <div><strong>ML &amp; Edge AI:</strong> PyTorch, ONNX Runtime, HuggingFace Transformers (CodeBERT), Scikit-learn, Uncertainty Calibration, Pandas, NumPy</div>
+            <div><strong>LLMs, Agents &amp; RAG:</strong> Multi-Agent Orchestration, LangChain, ChromaDB, FAISS, Ollama, OpenAI / Claude / Groq APIs, n8n</div>
+            <div><strong>Full-Stack &amp; Backend:</strong> Python, FastAPI, TypeScript, React, Next.js, Express, Tailwind CSS, Java Spring Boot, C++</div>
+            <div><strong>Data &amp; DevOps:</strong> PostgreSQL, MySQL, SQLite, Alembic, Firebase, Docker, Git &amp; GitHub, Vercel</div>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h3>Leadership &amp; Involvement</h3>
+          <div class="cv-item">
+            <ul>
+              <li><strong>Executive Member, NUST Entrepreneurship Club (SEECS):</strong> Coordinated workshops and industry networking events.</li>
+              <li><strong>Executive Member, TABA Youth Chapter:</strong> Directed digital content creation and grew multi-platform engagement.</li>
+            </ul>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="no-print">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">Sikandar<span>.</span></span>
+        <p class="footer-copy">&copy; 2026 Muhammad Sikandar Hussain</p>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/muhammad-sikandar-hussain-0840632b0" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/SikandarHussain6858" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="mailto:sikandarhussain6858358@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hb = document.getElementById('hamburger'), mn = document.getElementById('nav-menu');
+    hb.addEventListener('click', () => { hb.classList.toggle('open'); mn.classList.toggle('open'); });
+    mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hb.classList.remove('open'); mn.classList.remove('open'); }));
+  </script>
+  <script type="module" src="tracker.js"></script>
+</body>
+</html>

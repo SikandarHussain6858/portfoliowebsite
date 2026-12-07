@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Muhammad Sikandar Hussain - skills, education, and leadership at NUST-SEECS.">
+  <meta name="description" content="About Muhammad Sikandar Hussain - AI/ML & Full-Stack Engineer, CNIT/PNTLab Pisa research intern, BS AI at NUST-SEECS.">
   <title>About - Sikandar Hussain</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -16,10 +16,10 @@
       <a href="index.html" class="logo">Sikandar<span>.</span></a>
       <ul class="nav-links" id="nav-menu">
         <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
         <li><a href="about.html" class="active">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="projects.html">Portfolio</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a href="resume.html" class="nav-cv-btn"><i class="fas fa-file-alt"></i> CV</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -30,9 +30,9 @@
   <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
-      <span class="section-label">Get to know me</span>
+      <span class="section-label">Background &amp; Stack</span>
       <h1 class="section-heading">About <em>Me</em></h1>
-      <p class="section-sub">Agentic AI Developer & BS AI student at NUST-SEECS, Islamabad.</p>
+      <p class="section-sub">AI/ML &amp; Full-Stack Engineer · BS Artificial Intelligence student at NUST-SEECS, Islamabad.</p>
     </div>
   </section>
 
@@ -43,18 +43,18 @@
 
         <div class="about-photo-col reveal">
           <div class="about-photo-wrap">
-            <img src="profile.png" alt="Muhammad Sikandar Hussain">
+            <img src="profile.jpg" alt="Muhammad Sikandar Hussain">
           </div>
         </div>
 
         <div class="about-text">
-          <span class="section-label reveal">My story</span>
-          <h2 class="section-heading reveal">Passionate about<br><em>intelligent</em> systems</h2>
+          <span class="section-label reveal">Engineering Profile</span>
+          <h2 class="section-heading reveal">From research rigor to<br><em>shipped</em> software</h2>
 
           <div class="reveal d1">
-            <p>I'm an Agentic AI Developer who builds autonomous AI systems that enhance productivity and automate complex workflows. My work sits at the intersection of Artificial Intelligence, software engineering, and real-world problem solving.</p>
-            <p>I integrate AI-driven automation tools with web technologies to build solutions that optimize email management, social media engagement, and data processing. I love turning complex challenges into elegant, automated solutions.</p>
-            <p>Experienced in prompt engineering and workflow orchestration using OpenAI and Claude APIs, as well as no-code tools like n8n.</p>
+            <p>I'm a BS Artificial Intelligence undergraduate at NUST-SEECS focused on building reliable ML systems and full-stack AI applications. Rather than stopping at notebook experiments, I ship end-to-end systems with calibrated evaluation, fast ONNX inference, and clean web interfaces.</p>
+            <p>My recent work spans uncertainty-aware medical imaging ensembles (<strong>TrustSkin AI</strong>), multi-task transformer inference on 163k+ bug reports (<strong>Automated Bug Triage</strong>), stateful multi-agent orchestration (<strong>Multi-Agent SaaS Dashboard</strong>), and offline RAG assistants (<strong>NUST Local Chatbot</strong>).</p>
+            <p>I'm currently seeking <strong>AI/ML Engineering, Applied Research, or Full-Stack Software Engineering internships and junior roles</strong> where I can contribute to production systems.</p>
           </div>
 
           <!-- Education -->
@@ -62,22 +62,24 @@
             <div class="edu-pill" style="background:var(--warm-white);">
               <span class="icon">🏛️</span>
               <div class="info">
-                <h4>BS Artificial Intelligence - NUST SEECS</h4>
+                <h4>BS Artificial Intelligence — NUST SEECS</h4>
                 <p>Expected 2028 · Islamabad, Pakistan</p>
               </div>
             </div>
             <div style="margin-top:.75rem; display:flex; flex-wrap:wrap; gap:.4rem;">
-              <span class="tool-tag" style="margin:0;">Object-Oriented Programming</span>
-              <span class="tool-tag" style="margin:0;">Database Systems</span>
-              <span class="tool-tag" style="margin:0;">ICT Applications</span>
-              <span class="tool-tag" style="margin:0;">Algorithms</span>
+              <span class="tool-tag" style="margin:0;">Deep Learning &amp; ANNs</span>
+              <span class="tool-tag" style="margin:0;">Machine Learning</span>
+              <span class="tool-tag" style="margin:0;">Reinforcement Learning</span>
+              <span class="tool-tag" style="margin:0;">Big Data Analytics</span>
+              <span class="tool-tag" style="margin:0;">Knowledge Representation (KRR)</span>
+              <span class="tool-tag" style="margin:0;">Data Structures &amp; Algorithms</span>
+              <span class="tool-tag" style="margin:0;">OOP &amp; Database Systems</span>
             </div>
           </div>
 
-          <div class="reveal d3" style="margin-top:2rem;">
-            <a href="contact.html" class="btn btn-fill"><i class="fas fa-paper-plane"></i> Get in touch</a>
-            &nbsp;
-            <a href="projects.html" class="btn btn-outline"><i class="fas fa-folder-open"></i> My projects</a>
+          <div class="reveal d3" style="margin-top:2rem; display:flex; gap:.75rem; flex-wrap:wrap;">
+            <a href="resume.html" class="btn btn-fill"><i class="fas fa-file-alt"></i> View / Print CV</a>
+            <a href="projects.html" class="btn btn-outline"><i class="fas fa-folder-open"></i> Explore Projects</a>
           </div>
         </div>
 
@@ -85,80 +87,81 @@
     </div>
   </section>
 
-  <!-- SKILLS -->
+  <!-- TECH STACK MATRIX (Evidence-based, no arbitrary % bars) -->
   <section class="skills-band">
     <div class="container">
       <div style="text-align:center;" class="reveal">
-        <span class="section-label">Expertise</span>
-        <h2 class="section-heading">Technical <em>Skills</em></h2>
-        <p class="section-sub" style="margin:0 auto;">A snapshot of my technical proficiencies across AI, development, and data.</p>
+        <span class="section-label">Verified Across Repositories</span>
+        <h2 class="section-heading">Technical <em>Stack</em></h2>
+        <p class="section-sub" style="margin:0 auto;">Tools and frameworks used directly across my shipped projects and research work.</p>
       </div>
 
-      <div class="skills-cols">
-
-        <div class="skill-group reveal d1">
-          <h3>Programming Languages</h3>
-
-          <div class="skill-row">
-            <div class="top"><span>Python</span><span class="pct">90%</span></div>
-            <div class="bar-track"><div class="bar-fill terra" data-w="90"></div></div>
+      <div class="stack-matrix">
+        <div class="stack-card reveal d1">
+          <div class="stack-card-head">
+            <span class="svc-icon"><i class="fas fa-brain"></i></span>
+            <h3>ML, Deep Learning &amp; Edge AI</h3>
           </div>
-          <div class="skill-row">
-            <div class="top"><span>Java</span><span class="pct">80%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="top"><span>C++</span><span class="pct">75%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-w="75"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="top"><span>SQL</span><span class="pct">78%</span></div>
-            <div class="bar-track"><div class="bar-fill terra" data-w="78"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="top"><span>HTML / CSS / JS</span><span class="pct">85%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+          <div class="stack-tags">
+            <span class="tool-tag">PyTorch</span>
+            <span class="tool-tag">ONNX Runtime</span>
+            <span class="tool-tag">HuggingFace Transformers</span>
+            <span class="tool-tag">CodeBERT</span>
+            <span class="tool-tag">Scikit-learn</span>
+            <span class="tool-tag">Uncertainty Calibration</span>
+            <span class="tool-tag">Pandas &amp; NumPy</span>
           </div>
         </div>
 
-        <div class="skill-group reveal d2">
-          <h3>AI & Frameworks</h3>
-
-          <div class="skill-row">
-            <div class="top"><span>Prompt Engineering / LLMs</span><span class="pct">88%</span></div>
-            <div class="bar-track"><div class="bar-fill sage" data-w="88"></div></div>
+        <div class="stack-card reveal d2">
+          <div class="stack-card-head">
+            <span class="svc-icon sage"><i class="fas fa-robot"></i></span>
+            <h3>LLMs, Agents &amp; RAG</h3>
           </div>
-          <div class="skill-row">
-            <div class="top"><span>n8n Automation</span><span class="pct">85%</span></div>
-            <div class="bar-track"><div class="bar-fill sage" data-w="85"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="top"><span>Pandas / NumPy</span><span class="pct">80%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="top"><span>Java Spring Boot</span><span class="pct">75%</span></div>
-            <div class="bar-track"><div class="bar-fill sage" data-w="75"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="top"><span>MySQL / Databases</span><span class="pct">80%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+          <div class="stack-tags">
+            <span class="tool-tag">Multi-Agent Orchestration</span>
+            <span class="tool-tag">LangChain</span>
+            <span class="tool-tag">ChromaDB</span>
+            <span class="tool-tag">FAISS</span>
+            <span class="tool-tag">Ollama (Llama 3.2)</span>
+            <span class="tool-tag">OpenAI / Claude / Groq</span>
+            <span class="tool-tag">n8n Workflows</span>
           </div>
         </div>
 
-      </div>
+        <div class="stack-card reveal d1">
+          <div class="stack-card-head">
+            <span class="svc-icon navy"><i class="fas fa-code"></i></span>
+            <h3>Full-Stack &amp; Backend</h3>
+          </div>
+          <div class="stack-tags">
+            <span class="tool-tag">Python</span>
+            <span class="tool-tag">FastAPI</span>
+            <span class="tool-tag">TypeScript</span>
+            <span class="tool-tag">React 18</span>
+            <span class="tool-tag">Next.js</span>
+            <span class="tool-tag">Express 5</span>
+            <span class="tool-tag">Tailwind CSS</span>
+            <span class="tool-tag">Java Spring Boot</span>
+            <span class="tool-tag">C++</span>
+          </div>
+        </div>
 
-      <div class="reveal" style="text-align:center; margin-top:2.5rem;">
-        <p style="font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-bottom:.8rem;">Other tools I use</p>
-        <div class="tool-tags">
-          <span class="tool-tag">Git & GitHub</span>
-          <span class="tool-tag">Jupyter</span>
-          <span class="tool-tag">JavaFX</span>
-          <span class="tool-tag">OpenAI API</span>
-          <span class="tool-tag">Claude API</span>
-          <span class="tool-tag">Excel / Sheets</span>
-          <span class="tool-tag">MySQL Workbench</span>
-          <span class="tool-tag">n8n Workflows</span>
+        <div class="stack-card reveal d2">
+          <div class="stack-card-head">
+            <span class="svc-icon"><i class="fas fa-database"></i></span>
+            <h3>Data, DevOps &amp; Tooling</h3>
+          </div>
+          <div class="stack-tags">
+            <span class="tool-tag">PostgreSQL</span>
+            <span class="tool-tag">MySQL</span>
+            <span class="tool-tag">SQLite</span>
+            <span class="tool-tag">Alembic</span>
+            <span class="tool-tag">Firebase</span>
+            <span class="tool-tag">Docker</span>
+            <span class="tool-tag">Git &amp; GitHub</span>
+            <span class="tool-tag">Vercel &amp; Streamlit</span>
+          </div>
         </div>
       </div>
     </div>
@@ -168,30 +171,30 @@
   <section class="leadership-band">
     <div class="container">
       <div style="text-align:center;" class="reveal">
-        <span class="section-label">Professional exposure</span>
+        <span class="section-label">Research Experience</span>
         <h2 class="section-heading">Internship <em>Experience</em></h2>
-        <p class="section-sub" style="margin:0 auto;">A snapshot of my hands-on work experience and the skills I developed in a real-world setting.</p>
+        <p class="section-sub" style="margin:0 auto;">Hands-on AI security research in an international lab environment.</p>
       </div>
 
-      <div class="lead-grid">
+      <div class="lead-grid" style="grid-template-columns:1fr; max-width:820px; margin-left:auto; margin-right:auto;">
         <div class="lead-card reveal d1">
-          <span class="role-tag terra">Research Internship</span>
+          <span class="role-tag terra">Research Internship · 2026</span>
           <h3>ONNX-Based Semantic Security Engine for Edge Inference</h3>
-          <p class="org">CNIT/PNTLab Pisa · TECIP · Scuola Superiore Sant'Anna — AI Security Internship 2026</p>
-          <p>Conducted research on exporting threat-classification models to ONNX and building a lightweight semantic security engine for edge deployment with minimal latency and memory footprint.</p>
-          <p>Focused on literature review, proof-of-concept design, prototype implementation, and evaluation using benchmark data, with a final technical report and presentation to the research group.</p>
+          <p class="org">CNIT / PNTLab Pisa · TECIP · Scuola Superiore Sant'Anna — AI Security Internship</p>
+          <p>Researched exporting threat-classification models to ONNX Runtime and designing a lightweight semantic security engine for edge deployment with minimal latency and memory footprint.</p>
+          <p>Completed literature review, proof-of-concept architecture, prototype implementation, and benchmark evaluation, delivering a technical report and presentation to the research group.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- LEADERSHIP -->
-  <section class="leadership-band">
+  <section class="leadership-band" style="background:var(--warm-white); border-top:1px solid var(--sand);">
     <div class="container">
       <div style="text-align:center;" class="reveal">
-        <span class="section-label">Beyond code</span>
-        <h2 class="section-heading">Leadership & <em>Involvement</em></h2>
-        <p class="section-sub" style="margin:0 auto;">Great developers are great collaborators. Here's where I lead.</p>
+        <span class="section-label">Beyond Code</span>
+        <h2 class="section-heading">Leadership &amp; <em>Involvement</em></h2>
+        <p class="section-sub" style="margin:0 auto;">Collaborating across teams, student communities, and technical events.</p>
       </div>
 
       <div class="lead-grid">
@@ -199,7 +202,7 @@
           <span class="role-tag terra">Project Lead</span>
           <h3>Remote Patient Monitoring</h3>
           <p class="org">NUST Academic Project</p>
-          <p>Led design and development of a Java Spring Boot cloud application for real-time patient monitoring, coordinating a cross-functional team.</p>
+          <p>Led architecture and backend/database development for a Java &amp; MySQL patient monitoring application, coordinating a cross-functional student team.</p>
         </div>
         <div class="lead-card reveal d2">
           <span class="role-tag sage">Executive Member</span>
@@ -210,7 +213,7 @@
         <div class="lead-card reveal d3">
           <span class="role-tag navy">Executive Member</span>
           <h3>TABA Youth Chapter</h3>
-          <p class="org">Digital Media & Content</p>
+          <p class="org">Digital Media &amp; Content</p>
           <p>Handled digital content creation and social media management, growing online engagement across platforms.</p>
         </div>
       </div>
@@ -224,8 +227,8 @@
         <span class="footer-logo">Sikandar<span>.</span></span>
         <p class="footer-copy">&copy; 2026 Muhammad Sikandar Hussain</p>
         <div class="footer-socials">
-          <a href="https://www.linkedin.com/in/muhammad-sikandar-hussain-0840632b0" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/SikandarHussain6858" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/muhammad-sikandar-hussain-0840632b0" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/SikandarHussain6858" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
           <a href="mailto:sikandarhussain6858358@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
@@ -239,17 +242,8 @@
     hb.addEventListener('click', () => { hb.classList.toggle('open'); mn.classList.toggle('open'); });
     mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hb.classList.remove('open'); mn.classList.remove('open'); }));
 
-    const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } }), { threshold:.12 });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } }), { threshold:.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-    // Skill bars
-    const bObs = new IntersectionObserver(es => es.forEach(e => {
-      if(e.isIntersecting){
-        e.target.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
-        bObs.unobserve(e.target);
-      }
-    }), { threshold:.3 });
-    document.querySelectorAll('.skill-group').forEach(el => bObs.observe(el));
   </script>
 
   <!-- Analytics Tracker -->
