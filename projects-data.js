@@ -1,32 +1,40 @@
 // Single source of truth for flagship and archive projects
+export const SITE_ZONES = [
+  { id: 'center', label: 'Home', focusPos: { x: 1620, y: 1080 } },
+  { id: 'work', label: 'Work', focusPos: { x: 670, y: 420 } },
+  { id: 'about', label: 'About', focusPos: { x: 2495, y: 1140 } },
+  { id: 'stack', label: 'Stack', focusPos: { x: 1620, y: 1720 } },
+  { id: 'contact', label: 'Contact', focusPos: { x: 2510, y: 1755 } }
+];
+
 export const MAT_CLUSTERS = [
   {
     id: 'ai-ml',
     label: 'AI & ML',
     subtitle: 'calibrated vision · transformers · onnx',
-    labelPos: { x: 610, y: 210 },
-    focusPos: { x: 610, y: 400 }
+    labelPos: { x: 670, y: 195 },
+    focusPos: { x: 670, y: 390 }
   },
   {
     id: 'agentic-rag',
     label: 'Agentic & RAG',
     subtitle: 'orchestration · offline llm · retrieval',
-    labelPos: { x: 1955, y: 210 },
-    focusPos: { x: 1955, y: 400 }
+    labelPos: { x: 2450, y: 195 },
+    focusPos: { x: 2450, y: 390 }
   },
   {
     id: 'fullstack',
     label: 'Full-Stack',
     subtitle: 'typescript · next.js · express · firebase',
-    labelPos: { x: 610, y: 1020 },
-    focusPos: { x: 610, y: 1200 }
+    labelPos: { x: 670, y: 920 },
+    focusPos: { x: 670, y: 1110 }
   },
   {
     id: 'archive',
     label: 'Academic Archive',
     subtitle: 'systems / oop',
-    labelPos: { x: 1890, y: 1020 },
-    focusPos: { x: 1890, y: 1200 }
+    labelPos: { x: 670, y: 1560 },
+    focusPos: { x: 670, y: 1750 }
   }
 ];
 
@@ -41,8 +49,8 @@ export const FLAGSHIP_PROJECTS = [
     shortCat: 'AI & Deep Learning | Clinical ML',
     cover: 'assets/projects/trustskin-ai.png',
     coverBg: '#122620',
-    rot: -1.6,
-    matPos: { x: 430, y: 420 },
+    rot: -1.8,
+    matPos: { x: 470, y: 420 },
     role: 'Solo Developer & ML Researcher',
     year: '2026',
     featured: true,
@@ -80,7 +88,7 @@ export const FLAGSHIP_PROJECTS = [
     cover: 'assets/projects/bug-triage.png',
     coverBg: '#1c1f26',
     rot: 1.5,
-    matPos: { x: 790, y: 450 },
+    matPos: { x: 870, y: 450 },
     role: 'End-to-End ML & Full-Stack',
     year: '2026',
     featured: true,
@@ -118,7 +126,7 @@ export const FLAGSHIP_PROJECTS = [
     cover: 'assets/projects/multi-agent-saas.png',
     coverBg: '#e8dfd1',
     rot: -1.2,
-    matPos: { x: 1620, y: 420 },
+    matPos: { x: 2070, y: 420 },
     role: 'Agentic Systems & Backend',
     year: '2026',
     featured: true,
@@ -156,7 +164,7 @@ export const FLAGSHIP_PROJECTS = [
     cover: 'assets/projects/northbound.png',
     coverBg: '#1c242b',
     rot: 1.3,
-    matPos: { x: 430, y: 1245 },
+    matPos: { x: 470, y: 1150 },
     role: 'Full-Stack Software Engineer',
     year: '2026',
     featured: true,
@@ -194,7 +202,7 @@ export const FLAGSHIP_PROJECTS = [
     cover: 'assets/projects/nust-local-chatbot.png',
     coverBg: '#1a241e',
     rot: 1.4,
-    matPos: { x: 1960, y: 390 },
+    matPos: { x: 2450, y: 395 },
     role: 'Solo Developer',
     year: '2026',
     featured: false,
@@ -232,7 +240,7 @@ export const FLAGSHIP_PROJECTS = [
     cover: 'assets/projects/presentation-hub.png',
     coverBg: '#1e293b',
     rot: -1.5,
-    matPos: { x: 790, y: 1215 },
+    matPos: { x: 870, y: 1125 },
     role: 'Full-Stack Developer',
     year: '2026',
     featured: false,
@@ -269,7 +277,7 @@ export const FLAGSHIP_PROJECTS = [
     cover: 'assets/projects/rag-chatbot.png',
     coverBg: '#1a1d21',
     rot: -1.0,
-    matPos: { x: 2290, y: 455 },
+    matPos: { x: 2830, y: 445 },
     role: 'Solo Developer',
     year: '2026',
     featured: false,
@@ -309,7 +317,7 @@ export const ARCHIVE_PROJECTS = [
     cover: 'assets/projects/remote-patient.png',
     coverBg: '#0f172a',
     rot: -1.1,
-    matPos: { x: 1710, y: 1245 },
+    matPos: { x: 470, y: 1790 },
     role: 'Project Lead & Java Developer',
     year: '2025',
     status: 'Academic Archive',
@@ -346,7 +354,7 @@ export const ARCHIVE_PROJECTS = [
     cover: 'assets/projects/mine-escape.png',
     coverBg: '#1b1d1c',
     rot: 1.4,
-    matPos: { x: 2070, y: 1220 },
+    matPos: { x: 870, y: 1765 },
     role: 'Solo Developer',
     year: '2024',
     status: 'Academic Archive',
