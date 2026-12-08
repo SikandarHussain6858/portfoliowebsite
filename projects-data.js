@@ -1,4 +1,35 @@
 // Single source of truth for flagship and archive projects
+export const MAT_CLUSTERS = [
+  {
+    id: 'ai-ml',
+    label: 'AI & ML',
+    subtitle: 'calibrated vision · transformers · onnx',
+    labelPos: { x: 610, y: 210 },
+    focusPos: { x: 610, y: 400 }
+  },
+  {
+    id: 'agentic-rag',
+    label: 'Agentic & RAG',
+    subtitle: 'orchestration · offline llm · retrieval',
+    labelPos: { x: 1955, y: 210 },
+    focusPos: { x: 1955, y: 400 }
+  },
+  {
+    id: 'fullstack',
+    label: 'Full-Stack',
+    subtitle: 'typescript · next.js · express · firebase',
+    labelPos: { x: 610, y: 1020 },
+    focusPos: { x: 610, y: 1200 }
+  },
+  {
+    id: 'archive',
+    label: 'Academic Archive',
+    subtitle: 'systems / oop',
+    labelPos: { x: 1890, y: 1020 },
+    focusPos: { x: 1890, y: 1200 }
+  }
+];
+
 export const FLAGSHIP_PROJECTS = [
   {
     id: 'trustskin-ai',
@@ -7,6 +38,11 @@ export const FLAGSHIP_PROJECTS = [
     tagline: 'Uncertainty-aware 7-class dermoscopy classifier with calibrated confidence and selective clinical referral.',
     category: 'ai-ml',
     categoryLabel: 'AI & Deep Learning',
+    shortCat: 'AI & Deep Learning | Clinical ML',
+    cover: 'assets/projects/trustskin-ai.png',
+    coverBg: '#122620',
+    rot: -1.6,
+    matPos: { x: 430, y: 420 },
     role: 'Solo Developer & ML Researcher',
     year: '2026',
     featured: true,
@@ -40,6 +76,11 @@ export const FLAGSHIP_PROJECTS = [
     tagline: 'Multi-task CodeBERT + ONNX Runtime pipeline classifying 163,695 Chromium bug reports with explainability.',
     category: 'ai-ml',
     categoryLabel: 'ML Systems & Full-Stack',
+    shortCat: 'CodeBERT | ONNX | Full-Stack',
+    cover: 'assets/projects/bug-triage.png',
+    coverBg: '#1c1f26',
+    rot: 1.5,
+    matPos: { x: 790, y: 450 },
     role: 'End-to-End ML & Full-Stack',
     year: '2026',
     featured: true,
@@ -73,6 +114,11 @@ export const FLAGSHIP_PROJECTS = [
     tagline: 'Full-stack multi-agent orchestrator coordinating Research, Writer, and Reviewer agents with persistent runs.',
     category: 'agentic-rag',
     categoryLabel: 'Agentic AI & Full-Stack',
+    shortCat: 'Agentic AI | FastAPI | React',
+    cover: 'assets/projects/multi-agent-saas.png',
+    coverBg: '#e8dfd1',
+    rot: -1.2,
+    matPos: { x: 1620, y: 420 },
     role: 'Agentic Systems & Backend',
     year: '2026',
     featured: true,
@@ -106,6 +152,11 @@ export const FLAGSHIP_PROJECTS = [
     tagline: 'Full-stack group tour booking platform and step-wise operations portal replacing manual Forms & WhatsApp.',
     category: 'fullstack',
     categoryLabel: 'Full-Stack Engineering',
+    shortCat: 'TypeScript | React 18 | Express 5',
+    cover: 'assets/projects/northbound.png',
+    coverBg: '#1c242b',
+    rot: 1.3,
+    matPos: { x: 430, y: 1245 },
     role: 'Full-Stack Software Engineer',
     year: '2026',
     featured: true,
@@ -139,6 +190,11 @@ export const FLAGSHIP_PROJECTS = [
     tagline: '100% offline CPU-only Retrieval-Augmented Generation assistant running Llama 3.2 and ChromaDB.',
     category: 'agentic-rag',
     categoryLabel: 'Agentic & RAG',
+    shortCat: 'Offline RAG | Llama 3.2 | ChromaDB',
+    cover: 'assets/projects/nust-local-chatbot.png',
+    coverBg: '#1a241e',
+    rot: 1.4,
+    matPos: { x: 1960, y: 390 },
     role: 'Solo Developer',
     year: '2026',
     featured: false,
@@ -172,6 +228,11 @@ export const FLAGSHIP_PROJECTS = [
     tagline: 'Interactive web platform for creating, managing, and delivering dynamic presentations with Firebase.',
     category: 'fullstack',
     categoryLabel: 'Full-Stack Web',
+    shortCat: 'Next.js | Firebase | Vercel',
+    cover: 'assets/projects/presentation-hub.png',
+    coverBg: '#1e293b',
+    rot: -1.5,
+    matPos: { x: 790, y: 1215 },
     role: 'Full-Stack Developer',
     year: '2026',
     featured: false,
@@ -204,6 +265,11 @@ export const FLAGSHIP_PROJECTS = [
     tagline: 'Multi-document conversational Q&A assistant with HuggingFace embeddings, Chroma/FAISS, and Groq inference.',
     category: 'agentic-rag',
     categoryLabel: 'Agentic & RAG',
+    shortCat: 'LangChain | FAISS | Groq',
+    cover: 'assets/projects/rag-chatbot.png',
+    coverBg: '#1a1d21',
+    rot: -1.0,
+    matPos: { x: 2290, y: 455 },
     role: 'Solo Developer',
     year: '2026',
     featured: false,
@@ -233,15 +299,77 @@ export const FLAGSHIP_PROJECTS = [
 
 export const ARCHIVE_PROJECTS = [
   {
+    id: 'remote-patient',
+    index: '08',
     title: 'Remote Patient Monitoring System',
-    category: 'Java · JavaFX · MySQL',
+    tagline: 'Academic team project led as Project Lead for patient vitals tracking, relational database design, and desktop UI.',
+    category: 'archive',
+    categoryLabel: 'Java · JavaFX · MySQL',
+    shortCat: 'Java | JavaFX | MySQL',
+    cover: 'assets/projects/remote-patient.png',
+    coverBg: '#0f172a',
+    rot: -1.1,
+    matPos: { x: 1710, y: 1245 },
+    role: 'Project Lead & Java Developer',
+    year: '2025',
+    status: 'Academic Archive',
+    statusTone: 'sage',
+    headlineMetric: 'JavaFX + MySQL',
+    headlineSub: 'Relational vitals tracking & role-based desktop UI',
     description: 'Academic team project led as Project Lead for patient vitals tracking, relational database design, and desktop UI.',
-    repoUrl: 'https://github.com/SikandarHussain6858/OOP-Project-Remote-Patient-Monitering-System'
+    repoUrl: 'https://github.com/SikandarHussain6858/OOP-Project-Remote-Patient-Monitering-System',
+    demoUrl: '',
+    metrics: [
+      'JavaFX Desktop UI',
+      'MySQL Relational Schema',
+      'OOP Architecture'
+    ],
+    stack: ['Java', 'JavaFX', 'MySQL', 'JDBC', 'OOP'],
+    caseStudy: {
+      problem: 'Patients and clinicians needed a structured desktop interface for logging, reviewing, and flagging abnormal vital signs.',
+      architecture: 'Object-oriented JavaFX desktop application backed by a normalized MySQL relational database with JDBC persistence.',
+      highlights: [
+        'Led team architecture and task delegation across UI, database schema, and business logic.',
+        'Implemented patient vitals tracking, history views, and clean separation of concerns.'
+      ],
+      impact: 'Built strong foundations in object-oriented design, relational modeling, and team leadership.'
+    }
   },
   {
+    id: 'mine-escape',
+    index: '09',
     title: 'Mine Escape Game',
-    category: 'C++ · OOP · Algorithms',
+    tagline: '2D maze puzzle game in C++ focused on pathfinding algorithms, dynamic memory management, and object-oriented design.',
+    category: 'archive',
+    categoryLabel: 'C++ · OOP · Algorithms',
+    shortCat: 'C++ | OOP | Algorithms',
+    cover: 'assets/projects/mine-escape.png',
+    coverBg: '#1b1d1c',
+    rot: 1.4,
+    matPos: { x: 2070, y: 1220 },
+    role: 'Solo Developer',
+    year: '2024',
+    status: 'Academic Archive',
+    statusTone: 'amber',
+    headlineMetric: 'C++ Pathfinding',
+    headlineSub: '2D grid traversal & memory-safe OOP game loop',
     description: '2D maze puzzle game in C++ focused on pathfinding algorithms, dynamic memory management, and object-oriented design.',
-    repoUrl: 'https://github.com/SikandarHussain6858/Mine-Escape-Game'
+    repoUrl: 'https://github.com/SikandarHussain6858/Mine-Escape-Game',
+    demoUrl: '',
+    metrics: [
+      'C++17 OOP',
+      'Pathfinding Logic',
+      'Dynamic Memory'
+    ],
+    stack: ['C++', 'OOP', 'Algorithms', 'Data Structures'],
+    caseStudy: {
+      problem: 'Designing a responsive 2D puzzle game in C++ with deterministic hazard avoidance and clean entity state management.',
+      architecture: 'Modular C++ class hierarchy managing grid state, player/hazard entities, and pathfinding traversal.',
+      highlights: [
+        'Applied dynamic memory management and encapsulation across game entities.',
+        'Implemented algorithmic maze navigation and win/loss state transitions.'
+      ],
+      impact: 'Solidified core algorithmic problem-solving and low-level C++ engineering fundamentals.'
+    }
   }
 ];

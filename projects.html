@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projects & Case Studies by Muhammad Sikandar Hussain - PyTorch, ONNX, CodeBERT, Multi-Agent RAG, and Full-Stack TypeScript/FastAPI systems.">
+  <meta name="description" content="Interactive Projects Cutting Mat by Muhammad Sikandar Hussain - PyTorch, ONNX, CodeBERT, Multi-Agent RAG, and Full-Stack TypeScript/FastAPI systems.">
   <title>Projects - Sikandar Hussain</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body class="mat-page">
 
   <!-- NAV -->
   <nav id="navbar" class="scrolled">
@@ -27,113 +27,35 @@
     </div>
   </nav>
 
-  <!-- PAGE HERO -->
-  <section class="page-hero">
-    <div class="container">
-      <span class="section-label">Engineering Portfolio</span>
-      <h1 class="section-heading">Projects &amp; <em>Case Studies</em></h1>
-      <p class="section-sub">Real-world ML research, ONNX inference pipelines, multi-agent RAG apps, and full-stack software — with verified metrics and direct GitHub links.</p>
-
-      <div class="filter-row">
-        <button class="filter-btn active" data-filter="all">All (7)</button>
-        <button class="filter-btn" data-filter="ai-ml">AI &amp; ML</button>
-        <button class="filter-btn" data-filter="agentic-rag">Agentic &amp; RAG</button>
-        <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- FLAGSHIP PROJECTS -->
-  <section class="projects-band">
-    <div class="container">
-      <div class="proj-grid" id="proj-grid"></div>
-    </div>
-  </section>
-
-  <!-- EARLIER ACADEMIC WORK -->
-  <section class="archive-band">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Foundations</span>
-        <h2 class="section-heading" style="font-size:clamp(1.4rem,2.5vw,1.9rem);">Earlier Academic <em>Projects</em></h2>
-        <p class="section-sub">Core systems &amp; OOP coursework from earlier semesters.</p>
-      </div>
-      <div class="archive-grid" id="archive-grid"></div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-band">
-    <div class="container reveal">
-      <h2 class="section-heading">Hiring for an <em>internship or junior role?</em></h2>
-      <p class="section-sub" style="margin:0 auto 1.75rem;">I'd love to walk through any of these architectures in an interview.</p>
-      <div style="display:flex; justify-content:center; gap:.85rem; flex-wrap:wrap;">
-        <a href="contact.html" class="btn btn-fill"><i class="fas fa-paper-plane"></i> Get in touch</a>
-        <a href="resume.html" class="btn btn-outline"><i class="fas fa-file-alt"></i> View CV</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <span class="footer-logo">Sikandar<span>.</span></span>
-        <p class="footer-copy">&copy; 2026 Muhammad Sikandar Hussain</p>
-        <div class="footer-socials">
-          <a href="https://www.linkedin.com/in/muhammad-sikandar-hussain-0840632b0" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/SikandarHussain6858" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="mailto:sikandarhussain6858358@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <!-- INTERACTIVE CUTTING MAT BOARD -->
+  <main id="mat-stage" class="mat-stage" aria-label="Interactive Projects Cutting Mat"></main>
 
   <script type="module">
-    import { FLAGSHIP_PROJECTS, ARCHIVE_PROJECTS } from './projects-data.js';
-    import { renderProjectCards, initCaseStudyModal } from './projects-ui.js';
+    import { FLAGSHIP_PROJECTS, ARCHIVE_PROJECTS, MAT_CLUSTERS } from './projects-data.js';
+    import { initCuttingMatBoard, initCaseStudyModal } from './projects-ui.js';
 
-    const openModal = initCaseStudyModal();
-    const grid = document.getElementById('proj-grid');
-    renderProjectCards(grid, FLAGSHIP_PROJECTS, openModal);
+    const allProjects = [...FLAGSHIP_PROJECTS, ...ARCHIVE_PROJECTS];
+    const openModal = initCaseStudyModal(allProjects);
+    const stage = document.getElementById('mat-stage');
 
-    // Render archive strip
-    const archiveGrid = document.getElementById('archive-grid');
-    archiveGrid.innerHTML = ARCHIVE_PROJECTS.map(a => `
-      <div class="archive-card reveal">
-        <span class="proj-cat">${a.category}</span>
-        <h3>${a.title}</h3>
-        <p>${a.description}</p>
-        <a href="${a.repoUrl}" target="_blank" rel="noopener noreferrer" class="archive-link">
-          <i class="fab fa-github"></i> View Repository <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-    `).join('');
+    initCuttingMatBoard({
+      stage,
+      flagshipProjects: FLAGSHIP_PROJECTS,
+      archiveProjects: ARCHIVE_PROJECTS,
+      clusters: MAT_CLUSTERS,
+      onOpenCaseStudy: openModal
+    });
 
-    // Nav & hamburger
-    const nav = document.getElementById('navbar');
-    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
+    // Hamburger
     const hb = document.getElementById('hamburger'), mn = document.getElementById('nav-menu');
     hb.addEventListener('click', () => { hb.classList.toggle('open'); mn.classList.toggle('open'); });
     mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hb.classList.remove('open'); mn.classList.remove('open'); }));
 
-    // Reveal
+    // Reveal for mobile fallback
     const obs = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
     }), { threshold: .08 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-    // Category filter
-    const btns = document.querySelectorAll('.filter-btn');
-    const cards = grid.querySelectorAll('.proj-card');
-    btns.forEach(b => b.addEventListener('click', () => {
-      btns.forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      const f = b.dataset.filter;
-      cards.forEach(c => {
-        c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f);
-      });
-    }));
   </script>
 
   <!-- Analytics Tracker -->

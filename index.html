@@ -100,18 +100,19 @@
   </section>
 
   <!-- FEATURED CASE STUDIES -->
-  <section class="projects-band" id="featured-work">
+  <section class="projects-band mat-featured-band" id="featured-work">
+    <div class="mat-featured-ruler" aria-hidden="true"></div>
     <div class="container">
       <div class="services-head reveal">
         <span class="section-label">Selected Engineering Work</span>
         <h2 class="section-heading">Featured <em>Case Studies</em></h2>
-        <p class="section-sub">Production-minded ML research, ONNX inference pipelines, multi-agent backends, and full-stack web applications — each linked directly to code and benchmarks.</p>
+        <p class="section-sub">Production-minded ML research, ONNX inference pipelines, multi-agent backends, and full-stack web applications — tap any print to open its case study.</p>
       </div>
 
-      <div class="proj-grid" id="featured-proj-grid"></div>
+      <div class="mat-featured-grid" id="featured-proj-grid"></div>
 
-      <div style="text-align:center; margin-top:2.75rem;" class="reveal">
-        <a href="projects.html" class="btn btn-outline">Explore all 7 projects &amp; archive <i class="fas fa-arrow-right"></i></a>
+      <div style="text-align:center; margin-top:3rem;" class="reveal">
+        <a href="projects.html" class="mat-featured-cta">Open Interactive Projects Board <i class="fas fa-arrow-right"></i></a>
       </div>
     </div>
   </section>
@@ -216,7 +217,7 @@
     import { renderProjectCards, initCaseStudyModal } from './projects-ui.js';
     import { initGitHubActivity } from './github-activity.js';
 
-    const openModal = initCaseStudyModal();
+    const openModal = initCaseStudyModal(FLAGSHIP_PROJECTS);
     const grid = document.getElementById('featured-proj-grid');
     renderProjectCards(grid, FLAGSHIP_PROJECTS.filter(p => p.featured), openModal);
     initGitHubActivity('github-activity-root', 'SikandarHussain6858');
