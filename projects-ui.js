@@ -310,14 +310,6 @@ export function initPortfolioPlayground({
 
         <!-- CENTER HERO ANCHOR -->
         <div id="mat-center-anchor" class="mat-center-anchor" style="left:${CENTER_X}px;top:${CENTER_Y}px;">
-          <div class="mat-hero-top">
-            <div class="mat-portrait">
-              <img src="profile.jpg" alt="Muhammad Sikandar Hussain" draggable="false">
-            </div>
-            <div class="mat-hero-badge">
-              <span class="pulse-dot"></span> Open to Internships &amp; Junior Roles
-            </div>
-          </div>
           <span class="mat-anchor-kicker">AI/ML &amp; Full-Stack Engineer · NUST-SEECS</span>
           <h1>Muhammad<br><span>Sikandar Hussain</span></h1>
           <p>Former CNIT/PNTLab Pisa research intern building uncertainty-aware ML models, ONNX inference pipelines, multi-agent systems, and TypeScript/FastAPI products.</p>
@@ -530,14 +522,6 @@ function renderMobilePlayground(stage, allProjects, clusters, onOpenCaseStudy) {
   stage.innerHTML = `
     <div class="mat-mobile-wrap">
       <div id="mobile-zone-center" class="mat-mobile-hero">
-        <div class="mat-hero-top">
-          <div class="mat-portrait">
-            <img src="profile.jpg" alt="Muhammad Sikandar Hussain">
-          </div>
-          <div class="mat-hero-badge">
-            <span class="pulse-dot"></span> Open to Internships &amp; Junior Roles
-          </div>
-        </div>
         <span class="mat-anchor-kicker">AI/ML &amp; Full-Stack Engineer · NUST-SEECS</span>
         <h1>Muhammad <span>Sikandar Hussain</span></h1>
         <p>Former CNIT/PNTLab Pisa research intern building uncertainty-aware ML models, ONNX pipelines, multi-agent systems, and full-stack software.</p>
