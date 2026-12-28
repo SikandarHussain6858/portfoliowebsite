@@ -9,32 +9,38 @@ function useMobileGallery() {
 export function renderProjectCards(container, projects, onOpenCaseStudy) {
   if (!container) return;
 
-  container.innerHTML = projects.map((p, idx) => {
-    const rot = typeof p.rot === 'number' ? p.rot : (idx % 2 === 0 ? -1.4 : 1.4);
-    const liveBadge = p.demoUrl
-      ? `<span class="mat-live-badge" title="${escapeHtml(p.status)}"><span class="pulse-dot"></span>Live</span>`
-      : '';
+  container.innerHTML = projects.map(project => projectCardHtml(project)).join('');
+  bindProjectCards(container, projects, onOpenCaseStudy);
+}
 
-    return `
-      <button type="button" class="mat-piece" style="--rot: ${rot}deg" data-project-id="${escapeHtml(p.id)}">
-        <span class="mat-paper" style="background: ${escapeHtml(p.coverBg || '#122620')}">
-          <img class="mat-cv" src="${escapeHtml(p.cover)}" alt="${escapeHtml(p.title)}" loading="lazy">
-          ${liveBadge}
-        </span>
-        <span class="mat-caption">
-          <b>${escapeHtml(p.title)}</b>
-          <small>${escapeHtml(p.shortCat || p.categoryLabel)}</small>
-        </span>
-      </button>
-    `;
-  }).join('');
-
+function bindProjectCards(container, projects, onOpenCaseStudy) {
   container.querySelectorAll('.mat-piece').forEach(btn => {
     btn.addEventListener('click', () => {
       const proj = projects.find(p => p.id === btn.dataset.projectId);
       if (proj && onOpenCaseStudy) onOpenCaseStudy(proj);
     });
   });
+}
+
+function projectCardHtml(project, position) {
+  const placement = position ? ` style="left:${position.x}px;top:${position.y}px;"` : '';
+  const liveBadge = project.demoUrl
+    ? `<span class="mat-live-badge" title="${escapeHtml(project.status)}"><span class="pulse-dot"></span>Live</span>`
+    : '';
+
+  return `
+    <button type="button" class="mat-piece${position ? ' is-spatial' : ''}"${placement} data-project-id="${escapeHtml(project.id)}">
+      <span class="mat-paper" style="background:${escapeHtml(project.coverBg || '#101d34')}">
+        <img class="mat-cv" src="${escapeHtml(project.cover)}" alt="" draggable="false"${position ? '' : ' loading="lazy"'}>
+        ${liveBadge}
+      </span>
+      <span class="mat-caption">
+        <b>${escapeHtml(project.title)}</b>
+        <span class="mat-card-metric">${escapeHtml(project.headlineMetric)}</span>
+        <small>${escapeHtml(project.shortCat || project.categoryLabel)}</small>
+      </span>
+    </button>
+  `;
 }
 
 function buildRulers(rulerTop, rulerLeft, matW, matH, major, minor) {
@@ -244,12 +250,7 @@ function setupMatPhysics({
     applyTransform();
   }, { passive: false });
 
-  stage.querySelectorAll('.mat-piece').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const proj = allProjects.find(p => p.id === btn.dataset.projectId);
-      if (proj && onOpenCaseStudy) onOpenCaseStudy(proj);
-    });
-  });
+  bindProjectCards(stage, allProjects, onOpenCaseStudy);
 
   hintPill?.addEventListener('click', () => hintPill.classList.add('dismissed'));
 
@@ -259,31 +260,7 @@ function setupMatPhysics({
 }
 
 function renderSpatialPiecesHtml(allProjects, centerX, centerY) {
-  return allProjects.map((p, idx) => {
-    const rot = typeof p.rot === 'number' ? p.rot : (idx % 2 === 0 ? -1.4 : 1.4);
-    const pos = p.matPos || { x: centerX, y: centerY };
-    const liveBadge = p.demoUrl
-      ? `<span class="mat-live-badge" title="${escapeHtml(p.status)}"><span class="pulse-dot"></span>Live</span>`
-      : '';
-
-    return `
-      <button
-        type="button"
-        class="mat-piece is-spatial"
-        style="left:${pos.x}px;top:${pos.y}px;--rot:${rot}deg;"
-        data-project-id="${escapeHtml(p.id)}"
-      >
-        <span class="mat-paper" style="background:${escapeHtml(p.coverBg || '#122620')}">
-          <img class="mat-cv" src="${escapeHtml(p.cover)}" alt="${escapeHtml(p.title)}" draggable="false">
-          ${liveBadge}
-        </span>
-        <span class="mat-caption">
-          <b>${escapeHtml(p.title)}</b>
-          <small>${escapeHtml(p.shortCat || p.categoryLabel)}</small>
-        </span>
-      </button>
-    `;
-  }).join('');
+  return allProjects.map(project => projectCardHtml(project, project.matPos || { x: centerX, y: centerY })).join('');
 }
 
 export function initPortfolioPlayground({
@@ -330,7 +307,6 @@ export function initPortfolioPlayground({
 
     <div id="mat-world" class="mat-world" style="width:${MAT_W}px;height:${MAT_H}px;">
       <div id="mat-canvas" class="mat-canvas">
-        <div class="mat-dither" aria-hidden="true"></div>
 
         <!-- CENTER HERO ANCHOR -->
         <div id="mat-center-anchor" class="mat-center-anchor" style="left:${CENTER_X}px;top:${CENTER_Y}px;">
@@ -342,8 +318,8 @@ export function initPortfolioPlayground({
               <span class="pulse-dot"></span> Open to Internships &amp; Junior Roles
             </div>
           </div>
-          <span class="mat-anchor-kicker">AI/ML &amp; Full-Stack Engineer · BS AI @ NUST-SEECS</span>
-          <h1>SIKANDAR'S<br><em>WORKSHOP</em></h1>
+          <span class="mat-anchor-kicker">AI/ML &amp; Full-Stack Engineer · NUST-SEECS</span>
+          <h1>Muhammad<br><span>Sikandar Hussain</span></h1>
           <p>Former CNIT/PNTLab Pisa research intern building uncertainty-aware ML models, ONNX inference pipelines, multi-agent systems, and TypeScript/FastAPI products.</p>
           <div class="mat-anchor-pills">
             <button type="button" class="mat-jump-pill primary" data-zone="work">Work <i class="fas fa-arrow-right"></i></button>
@@ -374,7 +350,7 @@ export function initPortfolioPlayground({
           <small>research · education · leadership</small>
         </div>
 
-        <article class="mat-sheet is-spatial" style="left:2270px;top:1190px;width:390px;--rot:-1deg;">
+        <article class="mat-sheet is-spatial" style="left:2270px;top:1190px;width:390px;">
           <span class="mat-sheet-kicker">Engineering Profile</span>
           <h3>From research rigor to <em>shipped</em> software</h3>
           <p>BS Artificial Intelligence student at <strong>NUST-SEECS</strong> (Expected 2028, Islamabad). I focus on closing the gap between notebook prototypes and dependable production software.</p>
@@ -388,7 +364,7 @@ export function initPortfolioPlayground({
           </div>
         </article>
 
-        <article class="mat-sheet is-spatial" style="left:2720px;top:1210px;width:410px;--rot:1.1deg;">
+        <article class="mat-sheet is-spatial" style="left:2720px;top:1210px;width:410px;">
           <span class="mat-sheet-kicker">Research &amp; Leadership</span>
           <h3>CNIT / PNTLab Pisa · <em>2026</em></h3>
           <p class="mat-sheet-sub">TECIP · Scuola Superiore Sant'Anna — AI Security Research Intern</p>
@@ -407,7 +383,7 @@ export function initPortfolioPlayground({
           <small>verified across shipped repositories</small>
         </div>
 
-        <article class="mat-sheet is-spatial mat-stack-sheet" style="left:1620px;top:1770px;width:640px;--rot:-0.6deg;">
+        <article class="mat-sheet is-spatial mat-stack-sheet" style="left:1620px;top:1770px;width:640px;">
           <div class="mat-stack-cols">
             <div>
               <h4>ML &amp; Edge AI</h4>
@@ -443,7 +419,7 @@ export function initPortfolioPlayground({
           <small>open to internships &amp; junior roles</small>
         </div>
 
-        <article class="mat-sheet is-spatial mat-contact-sheet" style="left:2510px;top:1835px;width:540px;--rot:0.8deg;">
+        <article class="mat-sheet is-spatial mat-contact-sheet" style="left:2510px;top:1835px;width:540px;">
           <div class="mat-contact-top">
             <a href="mailto:sikandarhussain6858358@gmail.com" class="mat-contact-pill"><i class="fas fa-envelope"></i> sikandarhussain6858358@gmail.com</a>
             <span class="mat-contact-pill"><i class="fas fa-phone"></i> +92 310 6858358</span>
@@ -554,16 +530,18 @@ function renderMobilePlayground(stage, allProjects, clusters, onOpenCaseStudy) {
   stage.innerHTML = `
     <div class="mat-mobile-wrap">
       <div id="mobile-zone-center" class="mat-mobile-hero">
-        <div class="mat-portrait" style="margin:0 auto 1rem;">
-          <img src="profile.jpg" alt="Muhammad Sikandar Hussain">
-        </div>
-        <div class="mat-hero-badge" style="margin-bottom:.75rem;">
-          <span class="pulse-dot"></span> Open to Internships &amp; Junior Roles
+        <div class="mat-hero-top">
+          <div class="mat-portrait">
+            <img src="profile.jpg" alt="Muhammad Sikandar Hussain">
+          </div>
+          <div class="mat-hero-badge">
+            <span class="pulse-dot"></span> Open to Internships &amp; Junior Roles
+          </div>
         </div>
         <span class="mat-anchor-kicker">AI/ML &amp; Full-Stack Engineer · NUST-SEECS</span>
-        <h1>SIKANDAR'S <em>WORKSHOP</em></h1>
+        <h1>Muhammad <span>Sikandar Hussain</span></h1>
         <p>Former CNIT/PNTLab Pisa research intern building uncertainty-aware ML models, ONNX pipelines, multi-agent systems, and full-stack software.</p>
-        <div class="mat-anchor-pills" style="margin-top:1rem;">
+        <div class="mat-anchor-pills">
           <a href="#mobile-zone-work" class="mat-jump-pill primary">Work</a>
           <a href="#mobile-zone-about" class="mat-jump-pill">About</a>
           <a href="#mobile-zone-contact" class="mat-jump-pill">Contact</a>
@@ -571,16 +549,17 @@ function renderMobilePlayground(stage, allProjects, clusters, onOpenCaseStudy) {
         </div>
       </div>
 
-      <div id="mobile-zone-work"></div>
-      ${clusters.map(c => `
-        <section id="mobile-cluster-${escapeHtml(c.id)}" class="mat-mobile-cluster">
-          <div class="mat-mobile-cluster-head">
-            <h2>${escapeHtml(c.label)}</h2>
-            ${c.subtitle ? `<small>${escapeHtml(c.subtitle)}</small>` : ''}
-          </div>
-          <div class="mat-mobile-grid" data-cluster-grid="${escapeHtml(c.id)}"></div>
-        </section>
-      `).join('')}
+      <div id="mobile-zone-work" class="mat-mobile-projects">
+        ${clusters.map(c => `
+          <section id="mobile-cluster-${escapeHtml(c.id)}" class="mat-mobile-cluster">
+            <div class="mat-mobile-cluster-head">
+              <h2>${escapeHtml(c.label)}</h2>
+              ${c.subtitle ? `<small>${escapeHtml(c.subtitle)}</small>` : ''}
+            </div>
+            <div class="mat-mobile-grid" data-cluster-grid="${escapeHtml(c.id)}"></div>
+          </section>
+        `).join('')}
+      </div>
 
       <section id="mobile-zone-about" class="mat-mobile-cluster">
         <div class="mat-mobile-cluster-head">
@@ -674,12 +653,10 @@ export function initCuttingMatBoard({
 
     <div id="mat-world" class="mat-world" style="width:${MAT_W}px;height:${MAT_H}px;">
       <div id="mat-canvas" class="mat-canvas">
-        <div class="mat-dither" aria-hidden="true"></div>
 
         <div id="mat-center-anchor" class="mat-center-anchor" style="left:${CENTER_X}px;top:${CENTER_Y}px;">
-          <span class="mat-anchor-kicker">Interactive Drafting Mat · 9 Systems</span>
-          <h1>PROJECTS &amp;<br><em>CASE STUDIES</em></h1>
-          <p>Calibrated ML models, ONNX inference pipelines, multi-agent RAG, and full-stack software. Drag anywhere or jump to a cluster.</p>
+          <h1>Projects &amp;<br><span>case studies</span></h1>
+          <p>Drag the board or jump to a project category.</p>
           <div class="mat-anchor-pills">
             ${clusters.map(c => `<button type="button" class="mat-jump-pill" data-cluster="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`).join('')}
           </div>
@@ -765,9 +742,7 @@ function renderMobileProjectsOnly(stage, allProjects, clusters, onOpenCaseStudy)
   stage.innerHTML = `
     <div class="mat-mobile-wrap">
       <div class="mat-mobile-hero">
-        <span class="mat-anchor-kicker">Engineering Portfolio · 9 Systems</span>
-        <h1>PROJECTS &amp; <em>CASE STUDIES</em></h1>
-        <p>Calibrated ML systems, ONNX pipelines, multi-agent RAG, and full-stack software. Tap any print to open its case study.</p>
+        <h1>Projects &amp; <span>case studies</span></h1>
       </div>
       ${clusters.map(c => `
         <section class="mat-mobile-cluster">
