@@ -50,12 +50,6 @@
     const hb = document.getElementById('hamburger'), mn = document.getElementById('nav-menu');
     hb.addEventListener('click', () => { hb.classList.toggle('open'); mn.classList.toggle('open'); });
     mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hb.classList.remove('open'); mn.classList.remove('open'); }));
-
-    // Reveal for mobile fallback
-    const obs = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
-    }), { threshold: .08 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
 
   <!-- Analytics Tracker -->

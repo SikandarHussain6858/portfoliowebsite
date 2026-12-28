@@ -1,5 +1,11 @@
 // Drafting-mat project card renderer, whole-site 2D spatial playground, projects board, and slide-up Case Study drawer
 
+function useMobileGallery() {
+  const layout = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
+  layout.addEventListener('change', () => location.reload());
+  return layout.matches;
+}
+
 export function renderProjectCards(container, projects, onOpenCaseStudy) {
   if (!container) return;
 
@@ -10,7 +16,7 @@ export function renderProjectCards(container, projects, onOpenCaseStudy) {
       : '';
 
     return `
-      <button type="button" class="mat-piece reveal" style="--rot: ${rot}deg" data-project-id="${escapeHtml(p.id)}">
+      <button type="button" class="mat-piece" style="--rot: ${rot}deg" data-project-id="${escapeHtml(p.id)}">
         <span class="mat-paper" style="background: ${escapeHtml(p.coverBg || '#122620')}">
           <img class="mat-cv" src="${escapeHtml(p.cover)}" alt="${escapeHtml(p.title)}" loading="lazy">
           ${liveBadge}
@@ -157,14 +163,14 @@ function setupMatPhysics({
 
   stage.addEventListener('pointerdown', e => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (animRafId) cancelAnimationFrame(animRafId);
     if (
       e.target.closest('input, textarea, select, button, a, label, form, .mat-dock, .mat-jump-pill')
     ) {
       return;
     }
 
-    if (rafId) cancelAnimationFrame(rafId);
-    if (animRafId) cancelAnimationFrame(animRafId);
     dragging = true;
     movedDist = 0;
     lastX = e.clientX;
@@ -239,12 +245,7 @@ function setupMatPhysics({
   }, { passive: false });
 
   stage.querySelectorAll('.mat-piece').forEach(btn => {
-    btn.addEventListener('click', e => {
-      if (movedDist > 6) {
-        e.preventDefault();
-        e.stopPropagation();
-        return;
-      }
+    btn.addEventListener('click', () => {
       const proj = allProjects.find(p => p.id === btn.dataset.projectId);
       if (proj && onOpenCaseStudy) onOpenCaseStudy(proj);
     });
@@ -252,15 +253,7 @@ function setupMatPhysics({
 
   hintPill?.addEventListener('click', () => hintPill.classList.add('dismissed'));
 
-  let wasMobile = false;
-  window.addEventListener('resize', () => {
-    const nowMobile = window.innerWidth <= 768;
-    if (nowMobile !== wasMobile) {
-      location.reload();
-      return;
-    }
-    applyTransform();
-  });
+  window.addEventListener('resize', applyTransform);
 
   return { panTo };
 }
@@ -313,17 +306,10 @@ export function initPortfolioPlayground({
   const CENTER_X = 1620;
   const CENTER_Y = 1080;
 
-  const isMobile = () => window.innerWidth <= 768;
-
-  if (isMobile()) {
+  if (useMobileGallery()) {
     renderMobilePlayground(stage, allProjects, clusters, onOpenCaseStudy);
     if (onInitGitHub) onInitGitHub();
     if (onInitContactForm) onInitContactForm();
-
-    let wasMobile = true;
-    window.addEventListener('resize', () => {
-      if (isMobile() !== wasMobile) location.reload();
-    });
 
     return {
       panToZone(zoneId) {
@@ -676,12 +662,8 @@ export function initCuttingMatBoard({
   const CENTER_X = 1620;
   const CENTER_Y = 1080;
 
-  if (window.innerWidth <= 768) {
+  if (useMobileGallery()) {
     renderMobileProjectsOnly(stage, allProjects, clusters, onOpenCaseStudy);
-    let wasMobile = true;
-    window.addEventListener('resize', () => {
-      if ((window.innerWidth <= 768) !== wasMobile) location.reload();
-    });
     return;
   }
 

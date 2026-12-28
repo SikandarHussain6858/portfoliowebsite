@@ -3414,14 +3414,15 @@ body.mat-page .hamburger span {
   margin-top: 2px;
 }
 
-/* ── Mobile Drafting-Mat Gallery (<= 768px) ── */
-@media (max-width: 768px) {
+/* ── Mobile Drafting-Mat Gallery ── */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
   body.mat-page {
     overflow: auto;
     height: auto;
   }
 
   .mat-stage.is-mobile {
+    width: 100%;
     height: auto;
     min-height: calc(100vh - 68px);
     overflow: visible;
